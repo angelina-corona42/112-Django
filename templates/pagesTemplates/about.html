@@ -1,22 +1,73 @@
+{% extends "pagesTemplates/base.html" %}
+{% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me</title>
-</head>
-<body>
+{% block css %}
+    <!-- Loads external CSS from the static folder -->
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+{% endblock %}
 
-    <h1>About Me</h1>
+{% block title %}
+    About Me
+{% endblock %}
 
-    <p>
-        I am a Marine Corps veteran currently working as an 
-        Administrative Manager while pursuing a career in 
-        software development. I enjoy learning new technologies, 
-        building websites, and finding creative ways to solve 
-        problems through coding.
-    </p>
+{% block content %}
+<section class="about-container">
 
-</body>
-</html>
+    <div class="about-image">
+        <!-- Loads an image from the static folder -->
+    <img src="{% static 'images/about-page.jpg' %}" alt="About Page Image">
+    </div>
+
+    <div class="about-text">
+        <h2>A Little About Me</h2>
+        <h1>Always Learning. Always Building.</h1>
+
+            <p> I am a United States Marine Corps veteran, Administrative Manager, and aspiring Full-Stack Software Engineer with a passion for technology, creativity, and problem-solving. My military and professional experiences have taught me the importance of discipline, adaptability, leadership, and continuously finding ways to improve.</p>
+
+        <button id="downloadResumeButton" class="resume-button" onclick="downloadResume()" >Learn More!</button>
+    </div>
+</section>
+
+    <h2 class="journey-title">My Journey</h2>
+    <section class="card-container">
+        <div class="journey-card">
+            <h3>My Background</h3>
+            <p>Marine Corps veteran with a strong foundation in leadership and discipline.</p>
+        </div>
+
+        <div class="journey-card">
+            <h3>My Experience</h3>
+            <p>Administrative Management, Process Improvement, and Creating efficient systems through technology.</p>
+        </div>
+
+        <div class="journey-card">
+            <h3>My Future</h3>
+            <p>Becoming a well-rounded software engineer and creating innovative solutions.</p>
+        </div>
+    </section>
+
+    <h2 class="skills-title">My Technical Skills</h2>
+    <section class="skills-container">
+        <div class="skills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Django</span>
+            <span>SQL</span>
+            <span>React</span>
+        </div>
+    </section>
+
+{% endblock %}
+
+
+
+{% block js %}
+    <!-- Loads external JavaScript from the static folder -->
+    <script src="{% static 'js/about.js' %}"></script>
+{% endblock %}

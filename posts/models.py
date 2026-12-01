@@ -22,8 +22,15 @@ class Post(models.Model):
     )
 
 
-def __str__(self): # To Strig Method --> "Hello World by admin"
-    return f"{self.title} by {self.author}"
+    def __str__(self): # To Strig Method --> "Hello World by admin"
+        return f"{self.title} by {self.author}"
 
 
 # All changes to the models.py file require a migration to be created and applied to the database
+
+
+
+
+
+
+

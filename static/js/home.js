@@ -1,4 +1,3 @@
-
 // HOME PAGE JAVASCRIPT
 
 // Prints a message when the JavaScript file is loaded.
