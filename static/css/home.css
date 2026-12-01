@@ -1,0 +1,13 @@
+ /* HOME PAGE CSS */
+
+/* Changes the background color of the webpage */
+body {
+    background-color: rgb(93, 127, 35);
+}
+
+/* Changes the appearance of the h1 title */
+h1 {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-weight: bolder;
+}

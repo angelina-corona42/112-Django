@@ -1,36 +1,48 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    {% block css %}{% endblock %} <!-- This is Jinga language, always starts {% %} and then {% endblock %} this closes it -->
+
+    <!-- Allows individual pages to load their own CSS -->
+    {% block css %}{% endblock %}
+
+    <!-- Allows individual pages to have their own title -->
     <title>{% block title %}{% endblock %}</title>
 </head>
 <body>
-    {% include 'navbar.html' %}
-    <div class="container">
-        {% block content %} <!-- We name content different -->
-            
-        <!-- Pages will be rendered here! -->
 
+    <!-- Reusable navigation bar -->
+    {% include "pagesTemplates/navbar.html" %}
+
+    <div class="container">
+
+        <!-- Pages will be rendered here -->
+        {% block content %}
         {% endblock %}
+
     </div>
 
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 
+    <!-- Allows individual pages to load their own JavaScript -->
+    {% block js %}{% endblock %}
 
-
-
-
-
-
-
-
-
-
-
-
-   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-   {% block js %}{% endblock %}
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+

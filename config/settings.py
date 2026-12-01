@@ -57,6 +57,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        # DIRS tells Django where to search for our HTML templates.
         'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -113,11 +114,20 @@ USE_I18N = True
 
 USE_TZ = True
 
+# STATIC FILES
+# Static files are files that already exist within our project.
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
+# STATIC_URL defines the URL prefix used to access static files.
 STATIC_URL = 'static/'
+
+# STATICFILES_DIRS tells Django where to locate additional static files.
+# BASE_DIR represents the main directory of our Django project.
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 
 
 # Email
