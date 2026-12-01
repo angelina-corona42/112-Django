@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     #Our Applications
     'pages',
+    'posts',
 ]
 
 MIDDLEWARE = [

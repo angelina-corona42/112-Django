@@ -23,9 +23,13 @@
 
     <!-- Loads an image from the static folder -->
     <img width="500"
-         src="{% static 'images/example.jpg' %}"
+         src="{% static 'images/guy.jpg' %}"
          alt="Blog System">
 
+    <hr/> <!-- Horizontal line -->
+    <p>Name: {{ name }}</p>
+    <p>Email: {{ email }}</p>
+    <p>Address: {{ address }}</p>
 {% endblock %}
 
 {% block js %}
