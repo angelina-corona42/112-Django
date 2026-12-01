@@ -1,38 +1,173 @@
-
 {% extends "pagesTemplates/base.html" %}
 {% load static %}
 
 {% block css %}
-    <!-- Loads external CSS from the static folder -->
+
+    <!-- Loads external CSS -->
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+    <!-- Google Fonts - Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
 {% endblock %}
 
 {% block title %}
-    Home
+    The Developer Journal | Home
 {% endblock %}
 
 {% block content %}
 
-    <h1>Home Page using DTL!</h1>
+<main class="home-page">
 
-    <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-        Nostrum fuga suscipit a iusto voluptate recusandae rerum
-        natus, repellendus quibusdam illo!
-    </p>
+    <!-- HOMEPAGE INTRODUCTION -->
 
-    <!-- Loads an image from the static folder -->
-    <img width="500"
-         src="{% static 'images/guy.jpg' %}"
-         alt="Blog System">
+    <section class="home-container">
 
-    <hr/> <!-- Horizontal line -->
-    <p>Name: {{ name }}</p>
-    <p>Email: {{ email }}</p>
-    <p>Address: {{ address }}</p>
+        <div class="home-text">
+
+            <!-- JavaScript will update this greeting -->
+            <p id="welcome-message" class="welcome-message">
+                Welcome to The Developer Journal
+            </p>
+
+            <h2>Learn. Build. Grow.</h2>
+
+            <h1>One line of code at a time.</h1>
+
+            <p>
+                Welcome to The Developer Journal, a space dedicated
+                to documenting my journey through software engineering,
+                exploring new technologies, and turning ideas into
+                meaningful digital experiences.
+            </p>
+
+            <p>
+                From frontend design to backend development, every
+                project is an opportunity to learn, challenge myself,
+                and continue growing as a developer.
+            </p>
+
+            <!-- Navigation buttons using Django named URLs -->
+            <div class="home-buttons">
+
+                <a class="home-button" href="{% url 'about' %}">
+                    Get to Know Me
+                </a>
+
+                <a class="contact-button" href="{% url 'contact' %}">
+                    Get in Touch
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Loads the homepage image from static files -->
+        <div class="home-image">
+
+            <img src="{% static 'images/home-page.jpg' %}"
+                 alt="A software developer's workspace">
+
+        </div>
+
+    </section>
+
+
+    <!-- DEVELOPMENT JOURNEY -->
+
+    <h2 class="development-title">
+        My Development Journey
+    </h2>
+
+    <section class="development-container">
+
+        <div class="development-card">
+
+            <h3>Frontend Development</h3>
+
+            <p>
+                Creating engaging, responsive, and user-friendly
+                websites using HTML, CSS, JavaScript, and React.
+            </p>
+
+        </div>
+
+        <div class="development-card">
+
+            <h3>Backend Development</h3>
+
+            <p>
+                Building the logic, databases, and systems behind
+                applications using Python, Flask, SQL, and Django.
+            </p>
+
+        </div>
+
+        <div class="development-card">
+
+            <h3>Personal Projects</h3>
+
+            <p>
+                Applying my knowledge through hands-on projects,
+                solving problems, and transforming ideas into
+                functional applications.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CURRENTLY LEARNING -->
+
+    <h2 class="learning-title">
+        Currently Learning
+    </h2>
+
+    <section class="learning-container">
+
+        <div class="learning-skills">
+
+            <span>Python</span>
+            <span>Django</span>
+            <span>SQLite</span>
+            <span>Database Models</span>
+            <span>Full-Stack Development</span>
+
+        </div>
+
+        <p>
+            Technology is constantly evolving, and I believe
+            there is always something new to discover.
+        </p>
+
+    </section>
+
+
+    <!-- PERSONAL MOTTO -->
+
+    <section class="quote-container">
+
+        <blockquote>
+            "Growth comes from being willing to learn, make
+            mistakes, and challenge yourself to become better
+            than you were yesterday."
+        </blockquote>
+
+        <p>The Developer Journal</p>
+
+    </section>
+
+</main>
+
 {% endblock %}
 
+
 {% block js %}
-    <!-- Loads external JavaScript from the static folder -->
+
+    <!-- Loads external JavaScript -->
     <script src="{% static 'js/home.js' %}"></script>
+
 {% endblock %}

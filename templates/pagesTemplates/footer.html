@@ -1,0 +1,75 @@
+<!-- REUSABLE WEBSITE FOOTER -->
+
+<footer class="journal-footer">
+
+    <div class="container">
+
+        <div class="footer-container">
+
+            <!-- Website information -->
+            <div class="footer-about">
+
+                <h3>The Developer Journal</h3>
+
+                <p>
+                    A personal journey through software engineering,
+                    continuous learning, and creating technology
+                    with purpose.
+                </p>
+
+                <div class="footer-social">
+
+                    <a href="https://github.com/angelina-corona42"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-github"></i>
+                        GitHub
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Quick navigation links -->
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About Me</a>
+                <a href="{% url 'contact' %}">Contact</a>
+
+            </div>
+
+            <!-- Development information -->
+            <div class="footer-development">
+
+                <h3>Built With</h3>
+
+                <p>HTML & CSS</p>
+                <p>JavaScript</p>
+                <p>Python & Django</p>
+
+            </div>
+
+        </div>
+
+        <!-- Copyright section -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; {% now "Y" %} The Developer Journal.
+                All rights reserved.
+            </p>
+
+            <p>
+                Designed and developed by Angelina Corona.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>

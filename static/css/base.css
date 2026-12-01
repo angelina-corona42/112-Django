@@ -1,0 +1,293 @@
+
+/* =================================
+   THE DEVELOPER JOURNAL
+   GLOBAL STYLESHEET
+================================= */
+
+/* GLOBAL COLOR VARIABLES */
+
+:root {
+    --cream: #f7f5f0;
+    --stone: #d9d5ca;
+    --sage: #8d9b7d;
+    --forest: #394c3b;
+    --charcoal: #222823;
+}
+
+
+/* GLOBAL PAGE STYLING */
+
+body {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Allows the footer to remain at the bottom
+   when a page has very little content */
+
+.site-content {
+    flex: 1;
+}
+
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.journal-navbar {
+    background-color: var(--forest);
+    padding: 20px 0;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+/* WEBSITE BRANDING */
+
+.journal-brand {
+    color: var(--cream);
+    font-size: 22px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.journal-brand:hover {
+    color: var(--cream);
+}
+
+.journal-brand span {
+    display: block;
+    font-size: 10px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+
+/* NAVIGATION LINKS */
+
+.journal-navbar .navbar-nav {
+    gap: 25px;
+}
+
+.journal-navbar .nav-link {
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 400;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease-in-out,
+                color 0.3s ease-in-out;
+}
+
+
+/* NAVIGATION HOVER EFFECT */
+
+.journal-navbar .nav-link:hover {
+    color: var(--stone);
+    border-bottom-color: var(--sage);
+}
+
+
+/* CURRENT ACTIVE PAGE */
+
+.journal-navbar .nav-link.active {
+    color: var(--cream);
+    border-bottom-color: var(--cream);
+    font-weight: 500;
+}
+
+
+/* MOBILE NAVIGATION BUTTON */
+
+.journal-navbar .navbar-toggler {
+    border: 1px solid var(--sage);
+}
+
+.journal-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px var(--sage);
+}
+
+
+/* =================================
+   WEBSITE FOOTER
+================================= */
+
+.journal-footer {
+    background-color: var(--forest);
+    color: var(--cream);
+    padding: 50px 0 20px;
+    margin-top: 60px;
+}
+
+
+/* FOOTER LAYOUT */
+
+.footer-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 50px;
+    padding-bottom: 30px;
+}
+
+
+/* FOOTER COLUMNS */
+
+.footer-about {
+    flex: 2;
+}
+
+.footer-links,
+.footer-development {
+    flex: 1;
+}
+
+
+/* FOOTER HEADINGS */
+
+.footer-container h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+
+/* FOOTER PARAGRAPHS */
+
+.footer-container p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--stone);
+    margin-bottom: 10px;
+}
+
+
+/* FOOTER NAVIGATION LINKS */
+
+.footer-links a {
+    display: block;
+    color: var(--stone);
+    font-size: 14px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-links a:hover {
+    color: var(--cream);
+    text-decoration: underline;
+}
+
+
+/* FOOTER SOCIAL LINKS */
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.footer-social a {
+    color: var(--cream);
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-social a:hover {
+    color: var(--stone);
+}
+
+.footer-social i {
+    font-size: 22px;
+    margin-right: 5px;
+}
+
+
+/* FOOTER COPYRIGHT */
+
+.footer-bottom {
+    border-top: 1px solid var(--sage);
+    padding-top: 25px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: var(--stone);
+    font-size: 12px;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Bootstrap mobile navigation */
+
+@media (max-width: 991px) {
+
+    .journal-navbar .navbar-nav {
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .journal-navbar .nav-link {
+        display: inline-block;
+    }
+}
+
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .journal-footer {
+        padding: 30px 0 20px;
+    }
+}
+
+
+/* MOBILE DEVICES */
+
+@media (max-width: 480px) {
+
+    .journal-brand {
+        font-size: 17px;
+    }
+
+    .journal-brand span {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .footer-container h3 {
+        font-size: 18px;
+    }
+
+    .footer-container p,
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+    }
+}
