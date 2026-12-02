@@ -1,0 +1,327 @@
+
+/* THE DEVELOPER JOURNAL - CONTACT PAGE */
+
+
+/* Contact Page Introduction */
+
+.contact-intro {
+    text-align: center;
+    color: var(--forest);
+    padding: 60px 0 40px;
+}
+
+.contact-intro h2 {
+    font-size: 20px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.contact-intro h1 {
+    font-size: 45px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.contact-intro p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+/* Contact Section Title */
+
+.contact-title {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--forest);
+    margin: 40px 0;
+}
+
+
+/* Contact Information Grid */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 30px auto;
+}
+
+
+/* Individual Contact Cards */
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
+    padding: 40px 25px;
+    background-color: var(--cream);
+    color: var(--forest);
+    border: 1px solid var(--stone);
+    border-radius: 15px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out,
+                box-shadow 0.3s ease-in-out;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Contact Card Icons */
+
+.contact-card > i {
+    font-size: 45px;
+    color: var(--forest);
+    margin-bottom: 10px;
+}
+
+
+/* Contact Card Text */
+
+.contact-card h3 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.contact-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* Contact Card Links */
+
+.contact-link {
+    color: var(--forest);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+
+.contact-link i {
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+
+/* Copy Email Button */
+
+.copy-button {
+    background-color: transparent;
+    color: var(--forest);
+    border: 1px solid var(--forest);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out,
+                color 0.3s ease-in-out;
+}
+
+.copy-button:hover {
+    background-color: var(--forest);
+    color: var(--cream);
+}
+
+.contact-card #copy-message {
+    font-size: 13px;
+    min-height: 21px;
+}
+
+
+/* Professional Opportunities Section */
+
+.opportunity-container {
+    background-color: var(--stone);
+    color: var(--forest);
+    text-align: center;
+    padding: 50px 30px;
+    margin: 60px 0;
+    border-radius: 15px;
+}
+
+.opportunity-container > i {
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.opportunity-container h2 {
+    font-size: 35px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.opportunity-container p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+
+/* Send Email Button */
+
+.email-button {
+    display: inline-block;
+    background-color: var(--forest);
+    color: var(--cream);
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.email-button:hover {
+    background-color: var(--charcoal);
+    color: var(--cream);
+}
+
+.email-button i {
+    margin-right: 8px;
+}
+
+
+/* Media Queries for Responsive Design */
+
+
+/* Tablets */
+
+@media (max-width: 768px) {
+
+    .contact-intro {
+        padding: 40px 0 25px;
+    }
+
+    .contact-intro h1 {
+        font-size: 35px;
+    }
+
+    .contact-intro p {
+        font-size: 16px;
+    }
+
+    .contact-title {
+        font-size: 30px;
+    }
+
+    .contact-container {
+        gap: 20px;
+    }
+
+    .contact-card {
+        padding: 30px 15px;
+    }
+
+    .contact-card > i {
+        font-size: 35px;
+    }
+
+    .contact-card h3 {
+        font-size: 20px;
+    }
+
+    .contact-card p {
+        font-size: 14px;
+    }
+
+    .opportunity-container h2 {
+        font-size: 28px;
+    }
+}
+
+
+/* Mobile Devices */
+
+@media (max-width: 480px) {
+
+    .contact-intro h2 {
+        font-size: 16px;
+    }
+
+    .contact-intro h1 {
+        font-size: 28px;
+    }
+
+    .contact-intro p {
+        font-size: 14px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-card {
+        padding: 25px 15px;
+    }
+
+    .opportunity-container {
+        padding: 30px 20px;
+    }
+
+    .opportunity-container h2 {
+        font-size: 24px;
+    }
+
+    .opportunity-container p {
+        font-size: 14px;
+    }
+}
+
+
+/* Extra Small Mobile Devices */
+
+@media (max-width: 320px) {
+
+    .contact-intro h1 {
+        font-size: 25px;
+    }
+
+    .contact-card > i {
+        font-size: 30px;
+    }
+
+    .contact-card h3 {
+        font-size: 18px;
+    }
+
+    .email-button {
+        font-size: 14px;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-card,
+    .copy-button,
+    .email-button {
+        transition: none;
+    }
+
+    .contact-card:hover {
+        transform: none;
+    }
+}

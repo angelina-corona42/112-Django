@@ -1,4 +1,9 @@
 {% extends "pagesTemplates/base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
 
 {% block title %}
     Contact Page
@@ -6,17 +11,136 @@
 
 {% block content %}
 
-    <h1>Contact Page</h1>
+<!-- Contact Page Introduction -->
+
+<section class="contact-intro">
+
+    <h2>Let's Connect</h2>
+
+    <h1>Great things start with a conversation.</h1>
 
     <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Have a question, project idea, or professional opportunity?
+        I'd love to hear from you. I am always open to learning,
+        collaborating, and connecting with others who share
+        a passion for technology.
     </p>
 
-    <hr>
+</section>
 
-    <!-- Displays information received from the view -->
-    <p>Name: {{ name }}</p>
-    <p>Address: {{ address }}</p>
-    <p>Email: {{ email }}</p>
+
+<!-- Contact Information -->
+
+<h2 class="contact-title">Get in Touch</h2>
+
+<section class="contact-container">
+
+    <!-- Displays name received from the view -->
+
+    <div class="contact-card">
+
+        <i class="fa-solid fa-user"></i>
+
+        <h3>Name</h3>
+
+        <p>{{ name }}</p>
+
+    </div>
+
+
+    <!-- Displays address received from the view -->
+
+    <div class="contact-card">
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        <h3>Location</h3>
+
+        <p>{{ address }}</p>
+
+        <p>Open to remote opportunities.</p>
+
+    </div>
+
+
+    <!-- Displays email received from the view -->
+
+    <div class="contact-card">
+
+        <i class="fa-solid fa-envelope"></i>
+
+        <h3>Email</h3>
+
+        <p id="contact-email">{{ email }}</p>
+
+        <button type="button"
+                class="copy-button"
+                onclick="copyEmail()">
+
+            <i class="fa-solid fa-copy"></i>
+            Copy Email
+
+        </button>
+
+        <p id="copy-message" role="status"></p>
+
+    </div>
+
+
+    <!-- GitHub Profile -->
+
+    <div class="contact-card">
+
+        <i class="fa-brands fa-github"></i>
+
+        <h3>GitHub</h3>
+
+        <p>Explore my projects and development journey.</p>
+
+        <a class="contact-link"
+           href="https://github.com/angelina-corona42"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            View My GitHub
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Professional Opportunities -->
+
+<section class="opportunity-container">
+
+    <i class="fa-solid fa-code"></i>
+
+    <h2>Let's Build Something Meaningful.</h2>
+
+    <p>
+        I am excited to continue growing as a software engineer,
+        exploring new opportunities, and applying my knowledge
+        to create practical and innovative solutions.
+    </p>
+
+    <a class="email-button" href="mailto:{{ email }}">
+
+        <i class="fa-solid fa-paper-plane"></i>
+        Send Me an Email
+
+    </a>
+
+</section>
 
 {% endblock %}
+
+
+{% block js %}
+
+    <script src="{% static 'js/contact.js' %}"></script>
+
+{% endblock %}
+

@@ -44,9 +44,9 @@ def contact_page(request):
 
     # Creates a dictionary containing contact information.
     contact_info = {
-        "name": "Luis",
-        "address": "Something 444, CA",
-        "email": "lrenteria@sdgku.edu"
+        "name": "Angelina Corona",
+        "address": "San Diego, California",
+        "email": "angelina.corona92801@gmail.com"
     }
 
     # Sends the request, template, and context to Django.
