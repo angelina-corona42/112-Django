@@ -49,23 +49,12 @@
                     </a>
                 </li>
 
-                    <!-- Posts Navigation -->
+                <!-- Journal Navigation -->
 
                 <li class="nav-item">
-                    <a class="nav-link {% if request.resolver_match.url_name == 'post_list' %}active{% endif %}"
-                    href="{% url 'post_list' %}">Posts</a>
-                </li>
-
-
-        <!-- Create New Post Navigation -->
-
-                <li class="nav-item">
-                    <a class="nav-link {% if request.resolver_match.url_name == 'post_new' %}active{% endif %}" href="{% url 'post_new' %}"> Create New Post </a>
+                    <a class="nav-link {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_detail' or request.resolver_match.url_name == 'post_new' or request.resolver_match.url_name == 'post_edit' or request.resolver_match.url_name == 'post_delete' %}active{% endif %}" href="{% url 'post_list' %}">Journal</a>
                 </li>
             </ul>
-
         </div>
-
     </div>
-
 </nav>

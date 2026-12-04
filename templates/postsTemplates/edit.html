@@ -1,26 +1,72 @@
 {% extends "pagesTemplates/base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
+{% endblock %}
 
 {% block title %}
     Edit Post
 {% endblock %}
 
-
 {% block content %}
 
-    <h1>Edit Post</h1>
+<section class="post-form-page">
 
-    <!-- Displays the form with existing database values -->
+    <!-- Form Introduction -->
 
-    <form method="post">
+    <div class="post-form-intro">
 
-        {% csrf_token %}
+        <i class="fa-solid fa-pen"></i>
 
-        {{ form.as_p }}
+        <h1>Edit Journal Entry</h1>
 
-        <input type="submit"
-               value="Update"
-               class="btn btn-secondary">
+        <p>
+            Every great idea can continue to evolve.
+            Update your journal entry below.
+        </p>
 
-    </form>
+    </div>
+
+
+    <!-- Edit Post Form -->
+
+    <div class="post-form-container">
+
+        <form method="POST" class="post-form">
+
+            {% csrf_token %}
+
+            <!-- Displays existing database values -->
+
+            {{ form.as_p }}
+
+
+            <!-- Form Buttons -->
+
+            <div class="form-actions">
+
+                <a href="{% url 'post_detail' object.id %}"
+                   class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit" class="post-button">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
 
 {% endblock %}
+

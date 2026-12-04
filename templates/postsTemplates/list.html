@@ -1,44 +1,118 @@
 {% extends "pagesTemplates/base.html" %}
+{% load static %}
 
-{% block title %}
-    All Posts
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
 {% endblock %}
 
+{% block title %}
+    The Developer Journal | Posts
+{% endblock %}
 
 {% block content %}
 
-    <h1>All Posts</h1>
+<!-- Blog Introduction -->
 
-    <ul>
+<section class="posts-intro">
 
-        <!-- Iterates through all records in the posts list -->
+    <h2>The Developer Journal</h2>
 
-        {% for item in posts %}
+    <h1>Notes from a Developer.</h1>
 
-            <li>
+    <p>
+        Documenting what I learn, what I build,
+        and everything in between.
+    </p>
 
-                <h3>Title: {{ item.title }}</h3>
+    <a href="{% url 'post_new' %}" class="post-button">
+        <i class="fa-solid fa-plus"></i>
+        Create New Post
+    </a>
 
-                <span>
-                    <strong>Author: {{ item.author }}</strong>
-                </span>
+</section>
 
-                <br>
 
-                <!-- Displays a shortened version of the body -->
+<!-- Blog Posts -->
 
-                <p>Body: {{ item.body|truncatechars:5 }}</p>
+<h2 class="posts-title">Latest Journal Entries</h2>
 
-                <!-- Sends the post ID to the detail view -->
+<section class="posts-grid">
 
-                <a href="{% url 'post_detail' item.id %}">
-                    Continue reading...
+    <!-- Iterates through the posts in our database -->
+
+    {% for item in posts %}
+
+        <article class="post-card">
+
+            <!-- Card Header -->
+
+            <div class="post-card-header">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+
+            <!-- Card Content -->
+
+            <div class="post-card-content">
+
+                <div class="post-meta">
+
+                    <span>
+                        <i class="fa-solid fa-user"></i>
+                        {{ item.author }}
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-calendar"></i>
+                        {{ item.created_on|date:"M d, Y" }}
+                    </span>
+
+                </div>
+
+                <h3>{{ item.title }}</h3>
+
+                <h4>{{ item.subtitle }}</h4>
+
+                <!-- Limits the displayed body to 150 characters -->
+
+                <p>{{ item.body|truncatechars:150 }}</p>
+
+
+                <!-- Opens the individual post -->
+
+                <a href="{% url 'post_detail' item.id %}"
+                   class="read-more">
+
+                    Continue Reading
+                    <i class="fa-solid fa-arrow-right"></i>
+
                 </a>
 
-            </li>
+            </div>
 
-        {% endfor %}
+        </article>
 
-    </ul>
+    {% empty %}
+
+        <!-- Displays when no posts exist in the database -->
+
+        <div class="empty-posts">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <h3>No Journal Entries Yet</h3>
+
+            <p>Start by creating your first blog post.</p>
+
+            <a href="{% url 'post_new' %}" class="post-button">
+                Create a Post
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</section>
 
 {% endblock %}
+

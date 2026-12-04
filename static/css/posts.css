@@ -1,0 +1,866 @@
+/* SHARED BUTTON STYLING */
+
+.post-button,
+.cancel-button,
+.delete-button,
+.confirm-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out,
+                color 0.3s ease-in-out,
+                transform 0.3s ease-in-out;
+}
+
+
+/* Primary Button */
+
+.post-button {
+    background-color: var(--forest);
+    color: var(--cream);
+    border: 1px solid var(--forest);
+}
+
+.post-button:hover {
+    background-color: var(--charcoal);
+    color: var(--cream);
+    transform: translateY(-2px);
+}
+
+
+/* Cancel Button */
+
+.cancel-button {
+    background-color: transparent;
+    color: var(--forest);
+    border: 1px solid var(--forest);
+}
+
+.cancel-button:hover {
+    background-color: var(--forest);
+    color: var(--cream);
+}
+
+
+/* Delete Button */
+
+.delete-button {
+    background-color: transparent;
+    color: #a33b3b;
+    border: 1px solid #a33b3b;
+}
+
+.delete-button:hover {
+    background-color: #a33b3b;
+    color: #ffffff;
+}
+
+
+/* Confirm Delete Button */
+
+.confirm-delete-button {
+    background-color: #a33b3b;
+    color: #ffffff;
+    border: 1px solid #a33b3b;
+}
+
+.confirm-delete-button:hover {
+    background-color: #782929;
+    color: #ffffff;
+}
+
+
+/* Keyboard Navigation */
+
+.post-button:focus-visible,
+.cancel-button:focus-visible,
+.delete-button:focus-visible,
+.confirm-delete-button:focus-visible,
+.read-more:focus-visible,
+.back-link:focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 4px;
+}
+
+
+/* =================================
+   LIST PAGE - INTRODUCTION
+================================= */
+
+.posts-intro {
+    text-align: center;
+    padding: 60px 0 40px;
+    color: var(--forest);
+}
+
+.posts-intro h2 {
+    font-size: 18px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.posts-intro h1 {
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.posts-intro p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: 0 auto 30px;
+}
+
+
+/* Blog Section Title */
+
+.posts-title {
+    color: var(--forest);
+    font-size: 32px;
+    font-weight: 400;
+    margin: 30px 0;
+}
+
+
+/* =================================
+   BLOG GRID AND CARDS
+================================= */
+
+
+/* Creates two equally sized columns */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+
+/* Individual Post Card */
+
+.post-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid var(--stone);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out,
+                box-shadow 0.3s ease-in-out;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Card Header */
+
+.post-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    background-color: var(--stone);
+    color: var(--forest);
+}
+
+.post-card-header i {
+    font-size: 50px;
+}
+
+
+/* Card Content */
+
+.post-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 30px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Author and Date */
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--forest);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.post-meta i {
+    margin-right: 5px;
+}
+
+
+/* Card Title */
+
+.post-card h3 {
+    color: var(--forest);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+
+/* Card Subtitle */
+
+.post-card h4 {
+    color: var(--forest);
+    font-size: 15px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+/* Card Body */
+
+.post-card p {
+    color: var(--charcoal);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* Continue Reading Link */
+
+.read-more {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Pushes the link to the bottom of the card */
+    margin-top: auto;
+
+    padding-top: 20px;
+    border-top: 1px solid var(--stone);
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    color: var(--charcoal);
+    text-decoration: underline;
+}
+
+.read-more i {
+    transition: transform 0.3s ease-in-out;
+}
+
+.read-more:hover i {
+    transform: translateX(5px);
+}
+
+
+/* Empty Database Message */
+
+.empty-posts {
+    grid-column: 1 / -1;
+    text-align: center;
+    background-color: var(--stone);
+    color: var(--forest);
+    padding: 50px 25px;
+    border-radius: 15px;
+}
+
+.empty-posts > i {
+    font-size: 45px;
+    margin-bottom: 25px;
+}
+
+.empty-posts h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.empty-posts p {
+    margin-bottom: 25px;
+}
+
+
+/* =================================
+   INDIVIDUAL POST PAGE
+================================= */
+
+.post-detail-container {
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+
+/* Back to Journal */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.back-link:hover {
+    color: var(--charcoal);
+    text-decoration: underline;
+}
+
+
+/* Article Container */
+
+.post-detail {
+    background-color: #ffffff;
+    border: 1px solid var(--stone);
+    border-radius: 15px;
+    padding: 50px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    overflow-wrap: anywhere;
+}
+
+
+/* Article Header */
+
+.post-detail-header {
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--stone);
+}
+
+.post-detail-header h4 {
+    color: var(--forest);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.post-detail-header h1 {
+    color: var(--forest);
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.post-detail-header h2 {
+    color: var(--forest);
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+
+/* Author Information */
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.author-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--stone);
+    color: var(--forest);
+    font-size: 22px;
+}
+
+.post-author p {
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.post-author span {
+    color: var(--forest);
+    font-size: 12px;
+}
+
+
+/* Article Body */
+
+.post-body {
+    padding: 35px 0;
+    color: var(--charcoal);
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.post-body p {
+    margin-bottom: 20px;
+}
+
+
+/* Article Action Buttons */
+
+.post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid var(--stone);
+}
+
+
+/* =================================
+   CREATE AND EDIT POST FORMS
+================================= */
+
+.post-form-page {
+    max-width: 800px;
+    margin: 50px auto;
+}
+
+
+/* Form Introduction */
+
+.post-form-intro {
+    text-align: center;
+    color: var(--forest);
+    margin-bottom: 40px;
+}
+
+.post-form-intro > i {
+    font-size: 45px;
+    margin-bottom: 25px;
+}
+
+.post-form-intro h1 {
+    font-size: 38px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.post-form-intro p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* Form Container */
+
+.post-form-container {
+    background-color: #ffffff;
+    border: 1px solid var(--stone);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Styles the paragraphs generated by form.as_p */
+
+.post-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+
+/* Form Labels */
+
+.post-form label {
+    color: var(--forest);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* Form Input Fields */
+
+.post-form input,
+.post-form textarea,
+.post-form select {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--stone);
+    border-radius: 6px;
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.3s ease-in-out,
+                box-shadow 0.3s ease-in-out;
+}
+
+
+/* Form Focus Effect */
+
+.post-form input:focus,
+.post-form textarea:focus,
+.post-form select:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(141, 155, 125, 0.25);
+}
+
+
+/* Body Text Area */
+
+.post-form textarea {
+    min-height: 250px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+
+/* Django Form Validation Errors */
+
+.post-form .errorlist {
+    color: #a33b3b;
+    font-size: 13px;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.post-form .helptext {
+    color: var(--forest);
+    font-size: 12px;
+}
+
+
+/* Form Action Buttons */
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+/* =================================
+   DELETE CONFIRMATION PAGE
+================================= */
+
+.delete-page {
+    max-width: 650px;
+    margin: 60px auto;
+}
+
+.delete-container {
+    background-color: #ffffff;
+    border: 1px solid var(--stone);
+    border-radius: 15px;
+    padding: 45px;
+    text-align: center;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Delete Icon */
+
+.delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #f3e1df;
+    color: #a33b3b;
+    font-size: 32px;
+    margin: 0 auto 25px;
+}
+
+
+/* Delete Page Text */
+
+.delete-container h1 {
+    color: var(--forest);
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.delete-container p {
+    color: var(--forest);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* Preview of Post Being Deleted */
+
+.delete-preview {
+    background-color: var(--stone);
+    border-radius: 10px;
+    padding: 25px;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+.delete-preview h3 {
+    color: var(--forest);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.delete-preview p {
+    margin: 0;
+}
+
+
+/* Warning Message */
+
+.delete-container .delete-warning {
+    color: #a33b3b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.delete-container .form-actions {
+    justify-content: center;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+
+/* Tablets */
+
+@media (max-width: 768px) {
+
+    .posts-intro {
+        padding: 40px 0 25px;
+    }
+
+    .posts-intro h1 {
+        font-size: 36px;
+    }
+
+    .posts-intro p {
+        font-size: 16px;
+    }
+
+    .posts-title {
+        font-size: 28px;
+    }
+
+    .posts-grid {
+        gap: 20px;
+    }
+
+    .post-card-content {
+        padding: 20px;
+    }
+
+    .post-card h3 {
+        font-size: 21px;
+    }
+
+    .post-card-header {
+        min-height: 110px;
+    }
+
+    .post-detail {
+        padding: 30px;
+    }
+
+    .post-detail-header h1 {
+        font-size: 34px;
+    }
+
+    .post-body {
+        font-size: 16px;
+    }
+
+    .post-form-intro h1 {
+        font-size: 32px;
+    }
+
+    .post-form-container {
+        padding: 30px;
+    }
+}
+
+
+/* Mobile Devices */
+
+@media (max-width: 480px) {
+
+    .posts-intro h2 {
+        font-size: 14px;
+    }
+
+    .posts-intro h1 {
+        font-size: 28px;
+    }
+
+    .posts-intro p {
+        font-size: 14px;
+    }
+
+    .posts-title {
+        font-size: 24px;
+    }
+
+    /* Changes the blog into a single column */
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .post-card-content {
+        padding: 20px;
+    }
+
+    .post-card-header i {
+        font-size: 40px;
+    }
+
+    .post-detail-container,
+    .post-form-page,
+    .delete-page {
+        margin: 30px auto;
+    }
+
+    .post-detail {
+        padding: 20px;
+    }
+
+    .post-detail-header h1 {
+        font-size: 28px;
+    }
+
+    .post-detail-header h2 {
+        font-size: 17px;
+    }
+
+    .post-body {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .post-form-intro h1 {
+        font-size: 27px;
+    }
+
+    .post-form-container {
+        padding: 20px;
+    }
+
+    .post-form textarea {
+        min-height: 180px;
+    }
+
+    .form-actions,
+    .post-actions {
+        flex-direction: column;
+    }
+
+    .form-actions > *,
+    .post-actions > * {
+        width: 100%;
+    }
+
+    .delete-container {
+        padding: 25px 20px;
+    }
+
+    .delete-container h1 {
+        font-size: 25px;
+    }
+
+    .delete-preview h3 {
+        font-size: 19px;
+    }
+}
+
+
+/* Extra Small Mobile Devices */
+
+@media (max-width: 320px) {
+
+    .posts-intro h1 {
+        font-size: 25px;
+    }
+
+    .post-card-content {
+        padding: 15px;
+    }
+
+    .post-detail-header h1 {
+        font-size: 24px;
+    }
+
+    .post-detail {
+        padding: 15px;
+    }
+
+    .post-form-container {
+        padding: 15px;
+    }
+
+    .post-form-intro h1 {
+        font-size: 24px;
+    }
+
+    .delete-container {
+        padding: 20px 15px;
+    }
+}
+
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .post-card,
+    .post-button,
+    .cancel-button,
+    .delete-button,
+    .confirm-delete-button,
+    .read-more i {
+        transition: none;
+    }
+
+    .post-card:hover,
+    .post-button:hover,
+    .read-more:hover i {
+        transform: none;
+    }
+}

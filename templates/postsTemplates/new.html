@@ -1,32 +1,75 @@
 {% extends "pagesTemplates/base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
+{% endblock %}
 
 {% block title %}
     Create New Post
 {% endblock %}
 
-
 {% block content %}
 
-    <h1>Create New Post</h1>
+<section class="post-form-page">
 
-    <!-- Sends the submitted data to the backend -->
+    <!-- Form Introduction -->
 
-    <form method="post">
+    <div class="post-form-intro">
 
-        <!-- Protects against Cross-Site Request Forgery -->
+        <i class="fa-solid fa-pen-to-square"></i>
 
-        {% csrf_token %}
+        <h1>Create a Journal Entry</h1>
 
-        <!-- Automatically generates the form fields -->
+        <p>
+            Share what you've learned,
+            what you're building, or something
+            that inspired you.
+        </p>
 
-        {{ form.as_p }}
+    </div>
 
-        <!-- Submits the form -->
 
-        <input type="submit"
-               value="Create"
-               class="btn btn-success">
+    <!-- Create Post Form -->
 
-    </form>
+    <div class="post-form-container">
+
+        <form method="POST" class="post-form">
+
+            <!-- Django Security Token -->
+
+            {% csrf_token %}
+
+            <!-- Automatically generates form fields -->
+
+            {{ form.as_p }}
+
+
+            <!-- Form Buttons -->
+
+            <div class="form-actions">
+
+                <a href="{% url 'post_list' %}"
+                   class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit" class="post-button">
+
+                    <i class="fa-solid fa-check"></i>
+                    Publish Post
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
 
 {% endblock %}
+
