@@ -1,0 +1,26 @@
+{% extends "pagesTemplates/base.html" %}
+
+{% block title %}
+    Edit Post
+{% endblock %}
+
+
+{% block content %}
+
+    <h1>Edit Post</h1>
+
+    <!-- Displays the form with existing database values -->
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="submit"
+               value="Update"
+               class="btn btn-secondary">
+
+    </form>
+
+{% endblock %}

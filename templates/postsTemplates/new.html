@@ -1,0 +1,32 @@
+{% extends "pagesTemplates/base.html" %}
+
+{% block title %}
+    Create New Post
+{% endblock %}
+
+
+{% block content %}
+
+    <h1>Create New Post</h1>
+
+    <!-- Sends the submitted data to the backend -->
+
+    <form method="post">
+
+        <!-- Protects against Cross-Site Request Forgery -->
+
+        {% csrf_token %}
+
+        <!-- Automatically generates the form fields -->
+
+        {{ form.as_p }}
+
+        <!-- Submits the form -->
+
+        <input type="submit"
+               value="Create"
+               class="btn btn-success">
+
+    </form>
+
+{% endblock %}

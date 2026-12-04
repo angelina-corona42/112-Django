@@ -1,7 +1,52 @@
 from django.urls import path
+from .views import (
+    PostListView,
+    PostDetailView,
+    PostCreateView,
+    PostUpdateView,
+    PostDeleteView
+)
 
 # Contains all URL patterms for the posts app
 # This is the child configuration
 urlpatterns = [
-    
+
+    # Displays all posts.
+    path("list/", PostListView.as_view(), name="post_list"),
+
+    # Displays a specific post using its primary key.
+    path("<int:pk>/", PostDetailView.as_view(), name="post_detail"),
+
+    # Creates a new post.
+    path("new/", PostCreateView.as_view(), name="post_new"),
+
+    # Updates a specific post.
+    path("edit/<int:pk>/", PostUpdateView.as_view(), name="post_edit"),
+
+    # Deletes a specific post.
+    path("delete/<int:pk>/", PostDeleteView.as_view(), name="post_delete"),
+
 ]
+
+
+"""
+SQL EQUIVALENTS - CLASS NOTES
+
+ListView:
+SELECT * FROM posts_post;
+
+DetailView:
+SELECT * FROM posts_post WHERE id = ?;
+
+CreateView:
+INSERT INTO posts_post (title, subtitle, ...)
+VALUES (...);
+
+UpdateView:
+UPDATE posts_post
+SET column1 = value1, column2 = value2
+WHERE id = ?;
+
+DeleteView:
+DELETE FROM posts_post WHERE id = ?;
+"""

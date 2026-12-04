@@ -11,6 +11,8 @@ urlpatterns = [
     # Function-based views do not require .as_view()
     path("contact/", contact_page, name="contact"),
 
+    
+
 ]
 
 # from .views imports from the views.py file located in the same folder
