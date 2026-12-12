@@ -20,6 +20,9 @@ urlpatterns = [
 
     #Connect the posts application URLS
     path('posts/', include('posts.urls')),
+
+    #Connect the account appplicaton URLS
+    path('accounts/', include('accounts.urls')),
 ]
 
 # path() defines a URL route

@@ -23,11 +23,15 @@
         Documenting what I learn, what I build,
         and everything in between.
     </p>
+    
+    <!-- Only authenticated users can see this button -->
+    {% if user.is_authenticated %}
+        <a href="{% url 'post_new' %}" class="post-button">
+            <i class="fa-solid fa-plus"></i>
+            Create New Post
+        </a>
+    {% endif %}
 
-    <a href="{% url 'post_new' %}" class="post-button">
-        <i class="fa-solid fa-plus"></i>
-        Create New Post
-    </a>
 
 </section>
 
@@ -92,25 +96,23 @@
 
         </article>
 
+    
     {% empty %}
-
         <!-- Displays when no posts exist in the database -->
-
         <div class="empty-posts">
-
             <i class="fa-solid fa-book-open"></i>
-
             <h3>No Journal Entries Yet</h3>
-
-            <p>Start by creating your first blog post.</p>
-
-            <a href="{% url 'post_new' %}" class="post-button">
-                Create a Post
-            </a>
-
+            
+            <!-- Only authenticated users see this option -->
+            {% if user.is_authenticated %}
+                <p>Start by creating your first blog post.</p>
+                <a href="{% url 'post_new' %}" class="post-button">
+                    Create a Post
+                </a>
+            {% endif %}
         </div>
-
     {% endfor %}
+
 
 </section>
 

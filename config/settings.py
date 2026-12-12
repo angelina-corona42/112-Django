@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     #Our Applications
     'pages',
     'posts',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -139,3 +140,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# This redirected to the homepage once the login works
+LOGIN_REDIRECT_URL = "/"
+                      
