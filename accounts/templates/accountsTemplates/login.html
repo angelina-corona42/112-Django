@@ -1,4 +1,3 @@
-
 {% extends "pagesTemplates/base.html" %}
 {% load static %}
 
@@ -24,7 +23,10 @@
                 {{ form.as_p }}
                 <button type="submit">Login</button>
             </form>
-
+            
+            <!-- Allows users to reset a forgotten password -->
+            <p> <a href="{% url 'password_reset' %}">Forgot Password?</a>
+            </p>
         </div>
     </section>
 {% endblock %}

@@ -57,6 +57,11 @@
                
                  <!-- ACCOUNT AUTHENTICATION NAVIGATION -->
                     {% if user.is_authenticated %}
+                    
+                    <!-- Displays the Change Password link for logged-in users -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'change_password' %}">Change Password</a>
+                    </li>
 
                      <!-- Logout for authenticated users -->
                          <li class="nav-item">
