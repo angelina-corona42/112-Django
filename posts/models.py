@@ -21,18 +21,11 @@ class Post(models.Model):
     created_on = models.DateTimeField(auto_now_add=True)
 
     # Connects each blog post to a user
-    author = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE
-    )
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
 
     # Connects each blog post to a status
     # Creates a many-to-one relationship
-    status = models.ForeignKey(
-        "Status",
-        on_delete=models.PROTECT,
-        null=True
-    )
+    status = models.ForeignKey("Status", on_delete=models.PROTECT, null=True)
 
     # Returns a readable representation of the post
     def __str__(self):
@@ -48,6 +41,7 @@ class Post(models.Model):
 
 # ---- STATUS MODEL ----
 
+
 # Defines the available statuses for blog posts
 class Status(models.Model):
 
@@ -56,8 +50,7 @@ class Status(models.Model):
 
     # Provides a description of the status
     description = models.CharField(
-        max_length=200,
-        help_text="Write a description about the status."
+        max_length=200, help_text="Write a description about the status."
     )
 
     # Returns the status name as a readable string
@@ -65,7 +58,29 @@ class Status(models.Model):
         return self.name
 
 
+# ---- COMMENT MODEL ----
 
 
+class Comment(models.Model):
 
+    # Connects the comment to its author
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
 
+    # Stores the comment text
+    body = models.TextField()
+
+    # Automatically records when the comment was created
+    created_on = models.DateTimeField(auto_now_add=True)
+
+    # Creates a many-to-many relationship with Post
+    # Django automatically creates a junction table
+    # The junction table stores the related IDs
+    posts = models.ManyToManyField(Post, related_name="comments")
+
+    # Orders comments from oldest to newest
+    class Meta:
+        ordering = ["created_on"]
+
+    # Returns a readable representation of the comment
+    def __str__(self):
+        return f"Comment by {self.author} on {self.created_on:%Y-%m-%d %H:%M}"

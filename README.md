@@ -14,48 +14,48 @@
     - Both OS: pip freeze > requirements.txt (pip3 if you're on a MAC)
 7. Create the django project (One time only command)
     - Both OS: django-admin startproject NAME_FOLDER .
-    **Expectation is:** NAME_FOLDER folder, venv folder, manage.py file and requirements.txt file
+      **Expectation is:** NAME_FOLDER folder, venv folder, manage.py file and requirements.txt file
 8. Update settings.py to recognize **static** and **templates** folders
-    **Expectation is:** templates and static folders are created  
-    8.1. Inside of static you can create three subfolders called: js, css and images  
+   **Expectation is:** templates and static folders are created  
+   8.1. Inside of static you can create three subfolders called: js, css and images
 9. Adding misc files: .gitignore, README.md
 
 ## Django Subcommands
-1. To create a django app:
 
+1. To create a django app:
     - Both OS: python manage.py startapp APP_NAME (python3 if you're on a MAC)
 
 2. To verify if we have issues/errors:
-
     - Both OS: python manage.py check
 
 3. When you finish a model and you django to detect changes and create migrations files (MODEL):
-
     - Both OS: python manage.py makemigrations
 
 4. To apply those migrations against the database:
-
     - Both OS: python manage.py migrate
-
 
 ## Django Database Migrations
 
 ### Display the status of database migrations
+
 ```bash
 python3 manage.py showmigrations
 ```
 
 ### Create migration files based on changes to our models
+
 ```bash
 python3 manage.py makemigrations
 ```
 
 ### Apply migrations to the database
+
 ```bash
 python3 manage.py migrate
 ```
 
 ### Start the Django development server
+
 ```bash
 python3 manage.py runserver
 ```
@@ -63,16 +63,19 @@ python3 manage.py runserver
 ## Django Administration
 
 ### Create a superuser (administrator account)
+
 ```bash
 python3 manage.py createsuperuser
 ```
 
 ### Change an existing user's password
+
 ```bash
 python3 manage.py changepassword USERNAME
 ```
 
 ### Access the Django Administration website
+
 http://127.0.0.1:8000/admin/
 
 ### Registering Models
@@ -97,26 +100,31 @@ The Django shell allows us to interact directly with
 our database using Python commands and Django's ORM.
 
 ### Open the Django shell
+
 ```bash
 python3 manage.py shell
 ```
 
 ### Import the User model
+
 ```python
 from django.contrib.auth.models import User
 ```
 
 ### Retrieve all registered users
+
 ```python
 User.objects.all()
 ```
 
 ### Display usernames and superuser status
+
 ```python
 print(list(User.objects.values_list("username", "is_superuser")))
 ```
 
 ### Exit the Django shell
+
 ```python
 exit()
 ```
@@ -127,64 +135,70 @@ Django's ORM allows us to interact with a database
 using Python instead of writing SQL statements directly.
 
 ### Import a model
+
 ```python
 from posts.models import Post
 ```
 
 ### Retrieve all records
+
 ```python
 Post.objects.all()
 ```
 
 ### Retrieve a specific record
+
 ```python
 Post.objects.get(id=1)
 ```
 
 ### Retrieve records based on a condition
+
 ```python
 Post.objects.filter(author_id=1)
 ```
 
 ### Retrieve records through a foreign key relationship
+
 ```python
 Post.objects.filter(author__username="admin")
 ```
 
 ### Check whether a record exists
+
 ```python
 User.objects.filter(email__iexact=email).exists()
 ```
 
 ### Common QuerySet Methods
 
-| Method | Purpose |
-| --- | --- |
-| all() | Retrieves all records |
-| get() | Retrieves exactly one object |
-| filter() | Retrieves records matching a condition |
-| exclude() | Excludes records matching a condition |
-| exists() | Checks whether matching records exist |
-| count() | Counts matching records |
-| order_by() | Sorts records |
-| first() | Retrieves the first matching record |
-| last() | Retrieves the last matching record |
+| Method     | Purpose                                |
+| ---------- | -------------------------------------- |
+| all()      | Retrieves all records                  |
+| get()      | Retrieves exactly one object           |
+| filter()   | Retrieves records matching a condition |
+| exclude()  | Excludes records matching a condition  |
+| exists()   | Checks whether matching records exist  |
+| count()    | Counts matching records                |
+| order_by() | Sorts records                          |
+| first()    | Retrieves the first matching record    |
+| last()     | Retrieves the last matching record     |
 
 ### Field Lookups
 
 Django uses two underscores to separate a field
 from its lookup type.
 
-| Lookup | Purpose |
-| --- | --- |
-| __exact | Exact match |
-| __iexact | Case-insensitive exact match |
-| __contains | Contains specified text |
-| __icontains | Contains text regardless of capitalization |
-| __gt | Greater than |
-| __lt | Less than |
-| __gte | Greater than or equal to |
-| __lte | Less than or equal to |
+| Lookup        | Purpose                                    |
+| ------------- | ------------------------------------------ |
+| \_\_exact     | Exact match                                |
+| \_\_iexact    | Case-insensitive exact match               |
+| \_\_contains  | Contains specified text                    |
+| \_\_icontains | Contains text regardless of capitalization |
+| \_\_gt        | Greater than                               |
+| \_\_lt        | Less than                                  |
+| \_\_gte       | Greater than or equal to                   |
+| \_\_lte       | Less than or equal to                      |
 
 ### Difference Between get() and filter()
 
@@ -194,13 +208,13 @@ from its lookup type.
 - filter() returns a QuerySet containing zero, one,
   or multiple records.
 
-
 ## Django Generic Views
 
 Generic views provide reusable functionality for
 common web application operations.
 
 ### Importing Generic Views
+
 ```python
 from django.views.generic import (
     TemplateView,
@@ -216,25 +230,25 @@ from django.views.generic import (
 
 CRUD stands for Create, Read, Update, and Delete.
 
-| Django View | Operation | SQL Equivalent |
-| --- | --- | --- |
-| ListView | Read all records | SELECT |
-| DetailView | Read one record | SELECT WHERE |
-| CreateView | Create a record | INSERT |
-| UpdateView | Update a record | UPDATE |
-| DeleteView | Delete a record | DELETE |
+| Django View | Operation        | SQL Equivalent |
+| ----------- | ---------------- | -------------- |
+| ListView    | Read all records | SELECT         |
+| DetailView  | Read one record  | SELECT WHERE   |
+| CreateView  | Create a record  | INSERT         |
+| UpdateView  | Update a record  | UPDATE         |
+| DeleteView  | Delete a record  | DELETE         |
 
 ### Common View Attributes
 
-| Attribute | Purpose |
-| --- | --- |
-| model | Specifies the database model |
-| template_name | Specifies the HTML template |
-| context_object_name | Names the context variable |
-| fields | Determines which fields appear in a form |
-| form_class | Specifies which form the view uses |
-| success_url | Determines the redirect destination |
-| next_page | Determines the destination after logout |
+| Attribute           | Purpose                                  |
+| ------------------- | ---------------------------------------- |
+| model               | Specifies the database model             |
+| template_name       | Specifies the HTML template              |
+| context_object_name | Names the context variable               |
+| fields              | Determines which fields appear in a form |
+| form_class          | Specifies which form the view uses       |
+| success_url         | Determines the redirect destination      |
+| next_page           | Determines the destination after logout  |
 
 ### Common View Methods
 
@@ -249,7 +263,6 @@ CRUD stands for Create, Read, Update, and Delete.
 - reverse(): Resolves a named URL immediately.
 - reverse_lazy(): Delays resolving a named URL until needed.
 
-
 ## Django Models
 
 Models define the structure and relationships
@@ -257,27 +270,27 @@ of our database tables.
 
 ### Common Model Fields
 
-| Field | Purpose |
-| --- | --- |
-| CharField | Stores short text |
-| TextField | Stores longer text |
-| IntegerField | Stores whole numbers |
-| BooleanField | Stores True or False |
-| EmailField | Stores email addresses |
-| DateTimeField | Stores dates and times |
-| ForeignKey | Creates a many-to-one relationship |
+| Field         | Purpose                            |
+| ------------- | ---------------------------------- |
+| CharField     | Stores short text                  |
+| TextField     | Stores longer text                 |
+| IntegerField  | Stores whole numbers               |
+| BooleanField  | Stores True or False               |
+| EmailField    | Stores email addresses             |
+| DateTimeField | Stores dates and times             |
+| ForeignKey    | Creates a many-to-one relationship |
 
 ### Common Field Options
 
-| Option | Purpose |
-| --- | --- |
-| max_length | Maximum number of characters |
-| unique=True | Prevents duplicate field values |
-| blank=True | Allows an empty value during form validation |
-| null=True | Allows NULL values in the database |
-| default | Provides a default value |
-| help_text | Displays instructions for a field |
-| auto_now_add=True | Sets the date when a record is created |
+| Option            | Purpose                                      |
+| ----------------- | -------------------------------------------- |
+| max_length        | Maximum number of characters                 |
+| unique=True       | Prevents duplicate field values              |
+| blank=True        | Allows an empty value during form validation |
+| null=True         | Allows NULL values in the database           |
+| default           | Provides a default value                     |
+| help_text         | Displays instructions for a field            |
+| auto_now_add=True | Sets the date when a record is created       |
 
 ### Primary Keys and Foreign Keys
 
@@ -286,15 +299,15 @@ of our database tables.
 
 ### Foreign Key Deletion Options
 
-| Option | Purpose |
-| --- | --- |
-| CASCADE | Deletes related records |
-| PROTECT | Prevents deletion when related records exist |
+| Option   | Purpose                                           |
+| -------- | ------------------------------------------------- |
+| CASCADE  | Deletes related records                           |
+| PROTECT  | Prevents deletion when related records exist      |
 | SET_NULL | Sets the foreign key to NULL (requires null=True) |
 
 ### String Representation
 
-The __str__ method returns a readable representation
+The **str** method returns a readable representation
 of an object.
 
 ```python
@@ -302,13 +315,13 @@ def __str__(self):
     return self.name
 ```
 
-
 ## Django URL Configuration
 
 Django uses URL patterns to connect incoming
 requests to the appropriate views.
 
 ### Parent URL Configuration (config/urls.py)
+
 ```python
 from django.urls import path, include
 ```
@@ -357,45 +370,51 @@ hardcoding their complete paths.
 - Incorrect URL names.
 - Connecting a URL to the wrong view.
 
-
 ## Django Template Language (DTL)
 
 DTL allows us to display dynamic information
 and use basic logic inside HTML templates.
 
 ### Template Inheritance
+
 ```django
 {% extends "pagesTemplates/base.html" %}
 ```
 
 ### Load Static Files
+
 ```django
 {% load static %}
 ```
 
 ### Load an External CSS File
+
 ```html
-<link rel="stylesheet" href="{% static 'css/posts.css' %}">
+<link rel="stylesheet" href="{% static 'css/posts.css' %}" />
 ```
 
 ### Load an External JavaScript File
+
 ```html
 <script src="{% static 'js/about.js' %}"></script>
 ```
 
 ### Template Blocks
+
 ```django
 {% block content %}
 {% endblock %}
 ```
 
 ### Display Variables
+
 ```django
 {{ user.username }}
 {{ post.title }}
 ```
 
 ### Conditional Statements
+
 ```django
 {% if user.is_authenticated %}
     Logged in
@@ -405,6 +424,7 @@ and use basic logic inside HTML templates.
 ```
 
 ### For Loops
+
 ```django
 {% for item in posts %}
     {{ item.title }}
@@ -415,13 +435,14 @@ and use basic logic inside HTML templates.
 
 ### Template Filters
 
-| Filter | Purpose |
-| --- | --- |
-| truncatechars:150 | Limits the number of displayed characters |
-| date:"M d, Y" | Formats a date |
-| linebreaks | Converts text line breaks into HTML paragraphs and breaks |
+| Filter            | Purpose                                                   |
+| ----------------- | --------------------------------------------------------- |
+| truncatechars:150 | Limits the number of displayed characters                 |
+| date:"M d, Y"     | Formats a date                                            |
+| linebreaks        | Converts text line breaks into HTML paragraphs and breaks |
 
 ### Rendering Django Forms
+
 ```django
 <form method="POST">
     {% csrf_token %}
@@ -433,7 +454,6 @@ and use basic logic inside HTML templates.
 - POST submits information to the server.
 - csrf_token helps protect against CSRF attacks.
 - form.as_p automatically renders form fields as paragraphs.
-
 
 ## FSDI 113 - User Authentication
 
@@ -468,16 +488,16 @@ from django.contrib.auth.views import (
 
 ### Authentication View Responsibilities
 
-| View | Purpose |
-| --- | --- |
-| LoginView | Authenticates users |
-| LogoutView | Ends the authenticated session |
-| PasswordChangeView | Changes an existing password |
-| PasswordChangeDoneView | Confirms a password change |
-| PasswordResetView | Requests a password reset |
-| PasswordResetDoneView | Confirms the reset request |
-| PasswordResetConfirmView | Validates the token and sets a new password |
-| PasswordResetCompleteView | Confirms a successful reset |
+| View                      | Purpose                                     |
+| ------------------------- | ------------------------------------------- |
+| LoginView                 | Authenticates users                         |
+| LogoutView                | Ends the authenticated session              |
+| PasswordChangeView        | Changes an existing password                |
+| PasswordChangeDoneView    | Confirms a password change                  |
+| PasswordResetView         | Requests a password reset                   |
+| PasswordResetDoneView     | Confirms the reset request                  |
+| PasswordResetConfirmView  | Validates the token and sets a new password |
+| PasswordResetCompleteView | Confirms a successful reset                 |
 
 ### Login Redirect Configuration
 
@@ -508,6 +528,7 @@ Modern Django uses a POST request for logout.
 ```
 
 ### Check Authentication Status
+
 ```django
 {% if user.is_authenticated %}
     Logged in as {{ user.username }}
@@ -518,13 +539,13 @@ IMPORTANT: Hiding a link or button does not prevent
 users from accessing its URL directly. Backend
 authorization must also be implemented.
 
-
 ## Custom Registration Forms
 
 The forms.py file contains custom forms and
 additional form validation.
 
 ### Required Imports
+
 ```python
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
@@ -532,6 +553,7 @@ from django.contrib.auth.models import User
 ```
 
 ### Custom Registration Form
+
 ```python
 class SignUpForm(UserCreationForm):
 
@@ -554,15 +576,15 @@ class SignUpForm(UserCreationForm):
 
 ### Form Validation Terminology
 
-| Term | Purpose |
-| --- | --- |
-| UserCreationForm | Django's built-in registration form |
-| Meta | Configures the model and form fields |
-| required=True | Makes a field mandatory |
-| clean_email() | Performs custom email validation |
-| cleaned_data | Contains processed and validated form data |
-| ValidationError | Rejects invalid form input |
-| self | Represents the current instance |
+| Term             | Purpose                                    |
+| ---------------- | ------------------------------------------ |
+| UserCreationForm | Django's built-in registration form        |
+| Meta             | Configures the model and form fields       |
+| required=True    | Makes a field mandatory                    |
+| clean_email()    | Performs custom email validation           |
+| cleaned_data     | Contains processed and validated form data |
+| ValidationError  | Rejects invalid form input                 |
+| self             | Represents the current instance            |
 
 ### Connect the Custom Form to a View
 
@@ -579,7 +601,6 @@ class RegisterView(CreateView):
 
 Django's UserCreationForm also validates usernames,
 password confirmation, and configured password requirements.
-
 
 ## Password Change and Password Reset
 
@@ -606,20 +627,22 @@ password confirmation, and configured password requirements.
 
 ### Password Reset Email Variables
 
-| Variable | Purpose |
-| --- | --- |
-| protocol | HTTP or HTTPS |
-| domain | Website domain |
-| uid | Encoded user ID |
-| token | Secure password reset token |
-| user.username | Account username |
+| Variable      | Purpose                     |
+| ------------- | --------------------------- |
+| protocol      | HTTP or HTTPS               |
+| domain        | Website domain              |
+| uid           | Encoded user ID             |
+| token         | Secure password reset token |
+| user.username | Account username            |
 
 ### Generate the Password Reset URL
+
 ```django
 {{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
 ```
 
 ### Validate the Password Reset Link
+
 ```django
 {% if validlink %}
     {{ form.as_p }}
@@ -661,17 +684,16 @@ equals sign at the end of the first line:
 
 Never share an active password reset token.
 
-
 ## Django Application Security
 
 ### Common Security Vulnerabilities
 
-| Vulnerability | Description |
-| --- | --- |
-| SQL Injection | Malicious input manipulates database queries |
-| XSS | Malicious scripts execute in a user's browser |
-| CSRF | Unauthorized requests use a user's authenticated session |
-| Clickjacking | Tricks users into clicking hidden page elements |
+| Vulnerability | Description                                              |
+| ------------- | -------------------------------------------------------- |
+| SQL Injection | Malicious input manipulates database queries             |
+| XSS           | Malicious scripts execute in a user's browser            |
+| CSRF          | Unauthorized requests use a user's authenticated session |
+| Clickjacking  | Tricks users into clicking hidden page elements          |
 
 ### Security Best Practices
 
@@ -690,33 +712,32 @@ Never share an active password reset token.
 
 ### HTTP Response Status Codes
 
-| Code | Meaning |
-| --- | --- |
-| 200 | Successful request |
-| 302 | Temporary redirect |
-| 400 | Bad request |
-| 403 | Forbidden |
-| 404 | Page not found |
-| 405 | Method not allowed |
-| 500 | Internal server error |
-
+| Code | Meaning               |
+| ---- | --------------------- |
+| 200  | Successful request    |
+| 302  | Temporary redirect    |
+| 400  | Bad request           |
+| 403  | Forbidden             |
+| 404  | Page not found        |
+| 405  | Method not allowed    |
+| 500  | Internal server error |
 
 ## Django Troubleshooting
 
 ### Common Django Errors
 
-| Error | Possible Cause |
-| --- | --- |
+| Error                | Possible Cause                               |
+| -------------------- | -------------------------------------------- |
 | TemplateDoesNotExist | Incorrect template path or missing HTML file |
-| FieldError | Incorrect model field or field lookup |
-| ImportError | Incorrect import or class name |
-| TypeError | Incorrect function or method usage |
-| NameError | Undefined variable or missing import |
-| IntegrityError | Database constraint violation |
-| NoReverseMatch | Incorrect URL name or missing URL parameters |
-| ImproperlyConfigured | Incorrect or conflicting Django settings |
-| TemplateSyntaxError | Incorrect Django template syntax |
-| OperationalError | Database or migration issue |
+| FieldError           | Incorrect model field or field lookup        |
+| ImportError          | Incorrect import or class name               |
+| TypeError            | Incorrect function or method usage           |
+| NameError            | Undefined variable or missing import         |
+| IntegrityError       | Database constraint violation                |
+| NoReverseMatch       | Incorrect URL name or missing URL parameters |
+| ImproperlyConfigured | Incorrect or conflicting Django settings     |
+| TemplateSyntaxError  | Incorrect Django template syntax             |
+| OperationalError     | Database or migration issue                  |
 
 ### Troubleshooting Checklist
 
@@ -752,45 +773,52 @@ Command + Shift + R
 - Check that each URL points to the correct view.
 - Do not run migrations for simple HTML or CSS changes.
 
-
 ## Git and GitHub Commands
 
 ### Check the connected repository
+
 ```bash
 git remote -v
 ```
 
 ### Check the current branch
+
 ```bash
 git branch
 ```
 
 ### Retrieve changes from GitHub
+
 ```bash
 git pull origin main
 ```
 
 ### Check modified and untracked files
+
 ```bash
 git status
 ```
 
 ### Stage changes
+
 ```bash
 git add .
 ```
 
 ### Commit changes
+
 ```bash
 git commit -m "Description of changes"
 ```
 
 ### Push changes to GitHub
+
 ```bash
 git push origin main
 ```
 
 ### Install Existing Project Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -798,12 +826,14 @@ pip install -r requirements.txt
 ### Working Between Multiple Computers
 
 Before starting:
+
 1. Activate the virtual environment.
 2. Pull the latest changes from GitHub.
 3. Install missing dependencies if necessary.
 4. Apply any new database migrations.
 
 After finishing:
+
 1. Save all files.
 2. Check Git status.
 3. Review and stage the appropriate files.
@@ -814,7 +844,7 @@ After finishing:
 
 - venv/
 - .venv/
-- __pycache__/
+- **pycache**/
 - .env
 - db.sqlite3 (when it contains private or local data)
 - .DS_Store
@@ -823,3 +853,11 @@ Migration files should generally be committed to GitHub.
 
 Remember that .gitignore does not automatically
 remove files that Git is already tracking.
+
+# ManyToManyField automatically creates a junction table.
+
+# The junction table connects posts and comments using IDs.
+
+# We do not need to manually create this intermediate model.
+
+# Changes to database models require migrations.

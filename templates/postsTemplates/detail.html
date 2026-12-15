@@ -84,8 +84,68 @@
 
 {% endif %}
 
-    </article>
+<!-- POST COMMENTS -->
 
+<section class="post-comments">
+
+    <!-- Displays the total number of comments -->
+    <h2>
+        <i class="fa-solid fa-comments"></i>
+        Comments ({{ post.comments.count }})
+    </h2>
+
+    <!-- Iterates through the comments associated with the post -->
+    {% for comment in post.comments.all %}
+
+        <div class="comment-card">
+
+            <!-- Comment Author and Date -->
+            <div class="comment-header">
+
+                <span>
+                    <i class="fa-solid fa-user-circle"></i>
+                    {{ comment.author }}
+                </span>
+
+                <span class="comment-date">
+                    {{ comment.created_on|date:"M d, Y" }}
+                </span>
+
+            </div>
+
+            <!-- Comment Body -->
+            <div class="comment-body">
+                {{ comment.body|linebreaks }}
+            </div>
+        </div>
+    {% empty %}
+        <p>No comments yet. Be the first to comment!</p>
+    {% endfor %}
+
+
+    <!-- COMMENT FORM -->
+
+    {% if user.is_authenticated %}
+        <div class="comment-form">
+            <h3>Add a Comment</h3>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="post-button">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Post Comment
+                </button>
+            </form>
+        </div>
+    {% else %}
+
+        <!-- Guests must log in before commenting -->
+        <p>
+            <a href="{% url 'login' %}">Log in</a>
+            to leave a comment.
+        </p>
+    {% endif %}
 </section>
-
+    </article>
+</section>
 {% endblock %}
