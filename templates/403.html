@@ -1,0 +1,51 @@
+{% extends "pagesTemplates/base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
+{% endblock %}
+
+{% block title %}
+    The Developer Journal | Access Denied
+{% endblock %}
+
+{% block content %}
+
+<!-- 403 Forbidden Error Page -->
+
+<section class="error-page">
+
+    <div class="error-container">
+
+        <!-- Security Icon -->
+        <div class="error-icon">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <!-- HTTP Error Code -->
+        <h2>403</h2>
+
+        <h1>Access Denied</h1>
+
+        <!-- Explains why access was denied -->
+        <p>
+            You do not have permission to access this page
+            or perform this action.
+        </p>
+
+        <p>
+            You can only edit or delete journal entries
+            that belong to you.
+        </p>
+
+        <!-- Returns the user to the Journal -->
+        <a href="{% url 'post_list' %}" class="post-button">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Journal
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -4,7 +4,9 @@ from .views import (
     PostDetailView,
     PostCreateView,
     PostUpdateView,
-    PostDeleteView
+    PostDeleteView, 
+    DraftListView,
+    ArchivedListView,
 )
 
 # Contains all URL patterms for the posts app
@@ -25,6 +27,12 @@ urlpatterns = [
 
     # Deletes a specific post.
     path("delete/<int:pk>/", PostDeleteView.as_view(), name="post_delete"),
+
+    # URL for displaying the current user's draft posts
+    path("drafts/", DraftListView.as_view(), name="post_drafts"),
+
+    # Displays the current user's archived posts
+    path("archived/", ArchivedListView.as_view(), name="post_archived"),
 
 ]
 

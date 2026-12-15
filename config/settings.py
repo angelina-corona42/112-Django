@@ -144,5 +144,8 @@ MAILERS = {
 # This redirected to the homepage once the login works
 LOGIN_REDIRECT_URL = "/"
 
+# Redirects unauthenticated users to the login page
+LOGIN_URL = "login"
+
 
 
